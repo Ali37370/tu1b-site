@@ -20,7 +20,7 @@ export function Section({ id, kicker, title, lead, children, className = "" }: {
   id: string; kicker?: string; title: string; lead?: string; children: ReactNode; className?: string;
 }) {
   return (
-    <section id={id} className={`relative scroll-mt-24 px-4 py-20 sm:px-6 md:py-28 ${className}`}>
+    <section id={id} className={`relative scroll-mt-28 px-4 py-20 sm:px-6 md:py-28 ${className}`}>
       <div className="mx-auto max-w-site">
         <Reveal>
           <header className="mb-10 md:mb-14">

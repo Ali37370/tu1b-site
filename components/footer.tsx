@@ -26,7 +26,7 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-white/10 px-4 pb-10 pt-20 sm:px-6">
       <div className="pointer-events-none absolute -bottom-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-secondary opacity-25 blur-[120px]" aria-hidden />
       <div className="relative mx-auto max-w-site">
-        <a href="#top" className="footer-logo block text-center font-display font-bold" dir="ltr" aria-label={site.name}>
+        <a href="#top" className="footer-logo block text-center font-display font-bold" dir="ltr" translate="no" aria-label={site.name}>
           {site.name.split("").map((c, i) => (
             <span key={i} style={{ animationDelay: `${i * 0.15}s` }}>{c}</span>
           ))}
@@ -62,7 +62,7 @@ export function Footer() {
           <motion.button
             initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }}
             onClick={top}
-            className="fixed bottom-5 end-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-secondary to-primary text-white shadow-[0_10px_30px_rgba(124,58,237,.5)] transition hover:scale-105"
+            className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] end-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-secondary to-primary text-white shadow-[0_10px_30px_rgba(124,58,237,.5)] transition hover:scale-105"
             aria-label={t.footer.top}
           >
             <ArrowUp className="h-5 w-5" aria-hidden />

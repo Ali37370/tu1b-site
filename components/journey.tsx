@@ -45,7 +45,7 @@ export function Journey() {
                 ))}
               </motion.ol>
               <div className="mt-5 flex gap-2" aria-hidden>
-                {items.map((_, i) => <span key={i} className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? "w-10 bg-primary" : "w-4 bg-white/15"}`} />)}
+                {items.map((_, i) => <span key={i} className={`h-1.5 rounded-full transition-[width,background-color] duration-500 ${i === active ? "w-10 bg-primary" : "w-4 bg-white/15"}`} />)}
               </div>
             </div>
           </div>

@@ -58,8 +58,8 @@ export function Legends() {
               {legends.slice(3).map((p, i) => (
                 <motion.li key={p.name} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.04 }} className="glass flex items-center gap-4 px-5 py-3">
                   <span className="font-display text-lg font-bold text-zinc-500">{String(i + 4).padStart(2, "0")}</span>
-                  <bdi className="flex-1 truncate font-semibold text-white" dir="auto">{p.name}</bdi>
-                  <span className="text-sm text-zinc-400"><b className="text-neon">{fmt(p.count, lang)}</b> {t.legends.boards}</span>
+                  <bdi className="min-w-0 flex-1 truncate font-semibold text-white" dir="auto">{p.name}</bdi>
+                  <span className="shrink-0 text-sm tabular-nums text-zinc-400"><b className="text-neon">{fmt(p.count, lang)}</b> {t.legends.boards}</span>
                 </motion.li>
               ))}
             </ol>

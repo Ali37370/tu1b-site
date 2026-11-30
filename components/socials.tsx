@@ -29,7 +29,7 @@ export function Socials() {
                   <Arrow className="h-5 w-5 text-zinc-500 transition duration-300 group-hover:-translate-y-1 group-hover:text-white" aria-hidden />
                 </div>
                 <p className="mt-8 text-sm font-medium text-zinc-400">{s.label[lang]}</p>
-                <p className="mt-1 font-display text-2xl font-bold text-white" dir="ltr" style={{ textAlign: lang === "ar" ? "right" : "left" }}>{s.handle}</p>
+                <p className="mt-1 break-all font-display text-2xl font-bold text-white" dir="ltr" translate="no" style={{ textAlign: lang === "ar" ? "right" : "left" }}>{s.handle}</p>
                 <span className="sr-only"> — {t.socials.open}</span>
               </GlowCard>
             </a>

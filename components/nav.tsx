@@ -42,10 +42,10 @@ export function Nav() {
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? "border-b border-white/10 bg-ink/70 backdrop-blur-xl" : "bg-transparent"}`}>
+      <header className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${scrolled ? "border-b border-white/10 bg-ink/70 backdrop-blur-xl" : "bg-transparent"}`}>
         <nav className="mx-auto flex h-16 max-w-site items-center justify-between gap-4 px-4 sm:px-6" aria-label="Main">
           <a href="#top" className="flex items-center gap-2 font-display text-xl font-bold tracking-wide text-white" aria-label={site.name}>
-            <span className="logo-mark">{site.name}</span>
+            <span className="logo-mark" translate="no">{site.name}</span>
             {status === "live" && <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" aria-hidden />}
           </a>
           <ul className="hidden items-center gap-1 lg:flex">
@@ -80,12 +80,12 @@ export function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[60] bg-ink/95 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-[60] overflow-y-auto overscroll-contain bg-ink/95 backdrop-blur-xl lg:hidden"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             role="dialog" aria-modal="true" aria-label={t.nav.menu}
           >
             <div className="flex h-16 items-center justify-between px-4">
-              <span className="logo-mark font-display text-xl font-bold">{site.name}</span>
+              <span className="logo-mark font-display text-xl font-bold" translate="no">{site.name}</span>
               <button onClick={() => setOpen(false)} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white" aria-label={t.nav.close} autoFocus>
                 <X className="h-5 w-5" aria-hidden />
               </button>

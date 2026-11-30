@@ -10,7 +10,11 @@
 }
 [dir="rtl"] { --nudge: -4px; }
 
-html { scroll-behavior: smooth; background: var(--ink); color-scheme: dark; }
+html { scroll-behavior: smooth; background: var(--ink); color-scheme: dark; -webkit-tap-highlight-color: color-mix(in srgb, var(--primary) 25%, transparent); }
+a, button, [role="tab"], label, select, summary { touch-action: manipulation; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.stat b, .podium-count, .chip { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { min-height: 100vh; overflow-x: hidden; }
 main { overflow-x: clip; }
@@ -100,8 +104,9 @@ main { overflow-x: clip; }
     padding: .7rem .95rem; color: #fff; font: inherit; font-weight: 500; transition: border-color .2s, box-shadow .2s;
   }
   .field textarea { resize: vertical; min-height: 130px; }
-  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); }
-  .field select option { background: #15121d; }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible, .field input:focus, .field textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); }
+  .field select { background-color: #120f19; color: #fff; }
+  .field select option { background: #15121d; color: #fff; }
 }
 
 /* ---------- hero ---------- */
@@ -178,6 +183,7 @@ html.is-live { --primary: #f43f5e !important; --secondary: #be123c !important; -
 html.is-live body { background-image: radial-gradient(60% 40% at 50% 0%, rgba(244,63,94,.12), transparent); }
 .live-ticker { position: fixed; inset-inline: 0; top: 64px; z-index: 45; display: block; overflow: hidden; height: 34px; background: linear-gradient(90deg, #be123c, #f43f5e, #be123c); box-shadow: 0 0 30px rgba(244,63,94,.55); color: #fff; font-weight: 800; font-size: .85rem; white-space: nowrap; }
 .live-ticker-track { display: inline-flex; gap: 3rem; padding-inline: 1.5rem; line-height: 34px; animation: ticker 28s linear infinite; direction: ltr; }
+.live-ticker:hover .live-ticker-track, .live-ticker:focus-visible .live-ticker-track { animation-play-state: paused; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .live-ticker-track { animation: none; } .intro3d-grid { animation: none; } }
 

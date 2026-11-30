@@ -46,7 +46,7 @@ export function Hero() {
             {t.hero.kicker}
           </motion.p>
 
-          <h1 className="font-display font-bold leading-[0.85] text-white" dir="ltr">
+          <h1 className="font-display font-bold leading-[0.85] text-white" dir="ltr" translate="no">
             <span className="sr-only">{site.name} — {site.realName[lang]}</span>
             <span aria-hidden className="flex justify-center lg:justify-start">
               {site.name.split("").map((ch, i) => (

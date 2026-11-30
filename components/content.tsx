@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, Film, Play, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { site } from "@/lib/site";
 import { useLang, useSiteData } from "./providers";
 import { BrandIcon, GlowCard, Reveal, Section, fmt } from "./ui";
@@ -26,6 +26,33 @@ export function Content() {
   });
   const [playing, setPlaying] = useState<(Video & { short?: boolean }) | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const lastFocus = useRef<HTMLElement | null>(null);
+  const TABS = ["yt", "shorts", "clips"] as const;
+
+  // keep the open tab in the URL (?tab=shorts) so it can be shared/bookmarked
+  useEffect(() => {
+    const q = new URLSearchParams(location.search).get("tab");
+    if (q === "yt" || q === "shorts" || q === "clips") setTab(q);
+  }, []);
+  function pickTab(k: (typeof TABS)[number]) {
+    setTab(k);
+    const u = new URL(location.href);
+    if (k === "yt") u.searchParams.delete("tab"); else u.searchParams.set("tab", k);
+    history.replaceState(null, "", u.pathname + u.search + u.hash);
+  }
+  function onTabKey(e: ReactKeyboardEvent<HTMLButtonElement>) {
+    const i = TABS.indexOf(tab);
+    const rtl = document.documentElement.dir === "rtl";
+    let n = -1;
+    if (e.key === (rtl ? "ArrowLeft" : "ArrowRight")) n = (i + 1) % TABS.length;
+    if (e.key === (rtl ? "ArrowRight" : "ArrowLeft")) n = (i - 1 + TABS.length) % TABS.length;
+    if (e.key === "Home") n = 0;
+    if (e.key === "End") n = TABS.length - 1;
+    if (n < 0) return;
+    e.preventDefault();
+    pickTab(TABS[n]);
+    document.getElementById(`tab-${TABS[n]}`)?.focus();
+  }
 
   useEffect(() => {
     (["yt", "shorts"] as const).forEach((k) => {
@@ -40,7 +67,7 @@ export function Content() {
   }, []);
 
   useEffect(() => {
-    if (!playing) return;
+    if (!playing) { lastFocus.current?.focus(); return; }
     closeRef.current?.focus();
     const k = (e: KeyboardEvent) => e.key === "Escape" && setPlaying(null);
     document.addEventListener("keydown", k);
@@ -56,9 +83,13 @@ export function Content() {
           {(["yt", "shorts", "clips"] as const).map((k) => (
             <button
               key={k}
+              id={`tab-${k}`}
               role="tab"
               aria-selected={tab === k}
-              onClick={() => setTab(k)}
+              aria-controls={`panel-${k}`}
+              tabIndex={tab === k ? 0 : -1}
+              onClick={() => pickTab(k)}
+              onKeyDown={onTabKey}
               className={`relative min-h-[44px] rounded-full px-4 text-sm sm:px-5 font-semibold transition ${tab === k ? "text-white" : "text-zinc-400 hover:text-white"}`}
             >
               {tab === k && <motion.span layoutId="tabpill" className="absolute inset-0 rounded-full bg-gradient-to-r from-secondary to-primary" />}
@@ -76,7 +107,7 @@ export function Content() {
         const channel = channels[tab];
         const short = tab === "shorts";
         return (
-          <div role="tabpanel">
+          <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
             {videos === null ? (
               <ul className={short ? "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5" : "grid gap-5 sm:grid-cols-2 lg:grid-cols-3"} aria-label={t.content.loading}>
                 {[0, 1, 2].map((i) => <li key={i} className={`${short ? "aspect-[9/16]" : "aspect-video"} animate-pulse rounded-3xl bg-white/5`} />)}
@@ -87,7 +118,7 @@ export function Content() {
               <ul className={short ? "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5" : "grid gap-5 sm:grid-cols-2 lg:grid-cols-3"}>
                 {videos.slice(0, short ? 10 : 6).map((v, i) => (
                   <motion.li key={v.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}>
-                    <button onClick={() => setPlaying({ ...v, short })} className="group block w-full rounded-3xl text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label={`${t.content.play}: ${v.title}`}>
+                    <button onClick={(e) => { lastFocus.current = e.currentTarget; setPlaying({ ...v, short }); }} className="group block w-full rounded-3xl text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label={`${t.content.play}: ${v.title}`}>
                       <GlowCard className="overflow-hidden">
                         <div className={`relative overflow-hidden ${short ? "aspect-[9/16]" : "aspect-video"}`}>
                           <Image src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" fill sizes={short ? "(max-width: 640px) 46vw, 230px" : "(max-width: 640px) 92vw, 380px"} className={`object-cover transition duration-500 group-hover:scale-105 ${short ? "scale-[1.35] group-hover:scale-[1.42]" : ""}`} />
@@ -121,7 +152,7 @@ export function Content() {
       })()}
 
       {tab === "clips" && (
-        <div role="tabpanel">
+        <div role="tabpanel" id="panel-clips" aria-labelledby="tab-clips">
           {!loaded ? (
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {[0, 1, 2].map((i) => <li key={i} className="h-40 animate-pulse rounded-3xl bg-white/5" />)}
@@ -145,7 +176,7 @@ export function Content() {
                         </div>
                         <div className="mt-10">
                           <span className="font-display text-5xl font-bold text-white/10" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                          <p className="mt-1 text-lg font-bold leading-snug text-white">{c.title || `${site.name} clip ${i + 1}`}</p>
+                          <p className="mt-1 line-clamp-2 break-words text-lg font-bold leading-snug text-white">{c.title || `${site.name} clip ${i + 1}`}</p>
                           {c.views > 0 && <p className="mt-1 text-sm text-zinc-500">{fmt(c.views, lang)} {t.content.views}</p>}
                         </div>
                       </GlowCard>
@@ -168,7 +199,7 @@ export function Content() {
       <AnimatePresence>
         {playing && (
           <motion.div
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[70] flex items-center justify-center overscroll-contain bg-black/85 p-4 backdrop-blur-md"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={() => setPlaying(null)}
             role="dialog" aria-modal="true" aria-label={playing.title}

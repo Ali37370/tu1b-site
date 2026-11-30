@@ -64,7 +64,7 @@ export function Sponsor() {
             </label>
             <label className="field">
               <span>{t.sponsor.mail}</span>
-              <input name="email" type="email" required maxLength={120} autoComplete="email" dir="ltr" />
+              <input name="email" type="email" inputMode="email" required maxLength={120} autoComplete="email" spellCheck={false} dir="ltr" />
             </label>
             <label className="field">
               <span>{t.sponsor.company}</span>

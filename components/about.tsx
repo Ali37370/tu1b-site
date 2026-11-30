@@ -30,7 +30,7 @@ export function About() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-white/10 bg-panel">
               <Image src={site.portraitImage} alt={`${site.name} — ${site.realName[lang]}`} fill sizes="(max-width: 1024px) 90vw, 440px" className="object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-6 pt-20">
-                <p className="font-display text-3xl font-bold text-white" dir="ltr" style={{ textAlign: lang === "ar" ? "right" : "left" }}>{site.name}</p>
+                <p className="font-display text-3xl font-bold text-white" dir="ltr" translate="no" style={{ textAlign: lang === "ar" ? "right" : "left" }}>{site.name}</p>
                 <p className="text-neon">{site.realName[lang]} · {site.country[lang]}</p>
               </div>
             </div>

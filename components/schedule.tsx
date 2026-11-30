@@ -57,7 +57,7 @@ export function Schedule() {
           <div className="glass mb-8 inline-flex items-center gap-3 px-5 py-3">
             <CalendarClock className="h-5 w-5 text-neon" aria-hidden />
             <span className="text-zinc-300">{t.schedule.next}</span>
-            <b className="flex gap-2 font-display text-lg text-white">
+            <b className="flex gap-2 font-display text-lg tabular-nums text-white">
               {Math.floor(next / 1440) > 0 && <span>{Math.floor(next / 1440)} {t.schedule.d}</span>}
               <span>{Math.floor((next % 1440) / 60)} {t.schedule.h}</span>
               <span>{next % 60} {t.schedule.m}</span>
