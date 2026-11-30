@@ -1,0 +1,96 @@
+{
+  "desk_ar_live": {
+    "overflowX": 0,
+    "offenders": [
+      "SPAN.live-ticker-track L-1670 R1235",
+      "SPAN. L-1646 R-1210",
+      "SPAN. L-1162 R-726",
+      "SPAN. L-678 R-242",
+      "SPAN. L-194 R243",
+      "DIV.orb orb-a L-169 R420",
+      "DIV.orb orb-b L1161 R1589",
+      "OL.flex w-full L2060 R2707"
+    ],
+    "dir": "rtl",
+    "status": "LIVE · مباشر الحين",
+    "has3d": true,
+    "weekToday": 1,
+    "ytCards": 3,
+    "shortsCards": 3,
+    "form": "وصل طلبك. بنرد عليك على الإيميل قريب.",
+    "modal": 1,
+    "errors": []
+  },
+  "mob_ar_off": {
+    "overflowX": 0,
+    "offenders": [
+      "DIV.cursor-ring L-117 R-83",
+      "DIV.cursor-dot L-3 R3",
+      "DIV.orb orb-a L-146 R505",
+      "DIV.orb orb-b L87 R487",
+      "DIV.orb orb-c L173 R427",
+      "DIV.hero3d L-20 R410",
+      "CANVAS. L-20 R410",
+      "DIV.absolute bottom-[11%] left-[-22%] aspect-[1000/643] w-[120%] L-63 R367"
+    ],
+    "dir": "rtl",
+    "status": "OFFLINE · غير متصل",
+    "has3d": true,
+    "weekToday": 1,
+    "ytCards": 3,
+    "shortsCards": 3,
+    "menuOpen": 1,
+    "errors": []
+  },
+  "mob_en_noapi": {
+    "overflowX": 0,
+    "offenders": [
+      "DIV.cursor-ring L-117 R-83",
+      "DIV.cursor-dot L-3 R3",
+      "DIV.orb orb-a L-45 R603",
+      "DIV.orb orb-b L-140 R264",
+      "DIV.orb orb-c L171 R425",
+      "DIV.hero3d L-20 R410",
+      "CANVAS. L-20 R410",
+      "DIV.absolute bottom-[11%] left-[-22%] aspect-[1000/643] w-[120%] L-63 R367"
+    ],
+    "dir": "ltr",
+    "status": "Couldn't check",
+    "has3d": true,
+    "weekToday": 0,
+    "ytCards": 0,
+    "shortsCards": 0,
+    "menuOpen": 1,
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "tab_ar_off": {
+    "overflowX": 0,
+    "offenders": [
+      "DIV.cursor-ring L-117 R-83",
+      "DIV.cursor-dot L-3 R3",
+      "DIV.orb orb-a L-166 R435",
+      "DIV.orb orb-b L526 R935",
+      "DIV.pointer-events-none absolute -top-32 end-[-10%] h-72 w-72 ro L-52 R236",
+      "OL.flex w-full L1258 R1670",
+      "LI.w-full shrink-0 px-1 L1258 R1670",
+      "DIV.glass p-6 transition-opacity duration-500 md:p-8 opacity-40 L1262 R1666"
+    ],
+    "dir": "rtl",
+    "status": "OFFLINE · غير متصل",
+    "has3d": true,
+    "weekToday": 0,
+    "ytCards": 0,
+    "shortsCards": 0,
+    "errors": []
+  },
+  "introGone": true,
+  "tahdeer": {
+    "status": 200,
+    "title": "TU1B"
+  }
+}
