@@ -60,7 +60,7 @@ export function Goal() {
               <span className="goal-spark" aria-hidden />
             </motion.div>
           </div>
-          <div className="mt-3 flex justify-between text-xs font-semibold text-zinc-500 tabular-nums" dir="ltr">
+          <div className="mt-3 flex justify-between text-xs font-semibold text-zinc-500 tabular-nums">
             <span>{fmt(prev, lang)}</span>
             <span>{fmt(goal, lang)}</span>
           </div>
