@@ -25,7 +25,14 @@ export const useLive = () => useContext(LiveContext);
 /* ---------------- site data saved from the dashboard ---------------- */
 export type Clip = { url: string; title: string; views: number };
 export type Legend = { name: string; count: number };
-export type SiteData = { schedule: { d: number; t: string }[]; clips: Clip[]; legends: Legend[]; boards: number; loaded: boolean };
+export type TimelineItem = { year: string; title: string; text: string };
+export type SiteData = {
+  schedule: { d: number; t: string }[]; clips: Clip[]; legends: Legend[]; boards: number; loaded: boolean;
+  /** milestones saved from the dashboard; null = nothing saved yet (use the built-in defaults) */
+  timeline: TimelineItem[] | null;
+  /** follower goal set in the dashboard (0 = automatic) */
+  goalTarget: number;
+};
 
 /** count distinct roll-call boards per name (same rule as the attendance page) */
 function computeLegends(photos: unknown): { legends: Legend[]; boards: number } {
@@ -47,7 +54,8 @@ function computeLegends(photos: unknown): { legends: Legend[]; boards: number } 
   const legends = [...per.values()].map((e) => ({ name: e.name, count: e.groups.size })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 10);
   return { legends, boards: groups.size };
 }
-const DataContext = createContext<SiteData>({ schedule: site.schedule, clips: [], legends: [], boards: 0, loaded: false });
+const EMPTY: SiteData = { schedule: site.schedule, clips: [], legends: [], boards: 0, loaded: false, timeline: null, goalTarget: 0 };
+const DataContext = createContext<SiteData>(EMPTY);
 export const useSiteData = () => useContext(DataContext);
 
 /** dashboard clips first, then the featured defaults (no duplicates) */
@@ -60,7 +68,7 @@ function mergeClips(saved: Clip[]): Clip[] {
 export function Providers({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("ar");
   const [live, setLive] = useState<LiveState>(initialLive);
-  const [data, setData] = useState<SiteData>({ schedule: site.schedule, clips: [], legends: [], boards: 0, loaded: false });
+  const [data, setData] = useState<SiteData>(EMPTY);
 
   // the phone-app version was removed: clear any service worker a visitor installed before
   useEffect(() => {
@@ -125,6 +133,13 @@ export function Providers({ children }: { children: ReactNode }) {
           schedule: d && Array.isArray(d.schedule) && d.schedule.length ? d.schedule : site.schedule,
           clips: mergeClips(d && Array.isArray(d.clips) ? d.clips : []),
           ...computeLegends(d && d.photos),
+          timeline: d && Array.isArray(d.timeline)
+            ? d.timeline
+                .filter((x: unknown) => x && typeof x === "object")
+                .map((x: { year?: unknown; title?: unknown; text?: unknown }) => ({ year: String(x.year ?? ""), title: String(x.title ?? ""), text: String(x.text ?? "") }))
+                .filter((x: TimelineItem) => x.title || x.text)
+            : null,
+          goalTarget: d && d.goal && Number.isFinite(+d.goal.target) ? Math.max(0, Math.floor(+d.goal.target)) : 0,
           loaded: true,
         });
       })

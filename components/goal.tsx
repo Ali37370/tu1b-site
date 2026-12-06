@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Target } from "lucide-react";
 import { site } from "@/lib/site";
-import { useLang, useLive } from "./providers";
+import { useLang, useLive, useSiteData } from "./providers";
 import { BrandIcon, CountUp, Reveal, Section, fmt } from "./ui";
 
 /** Next round milestone above the current count (13,450 → 15,000; 15,000 → 20,000). */
@@ -15,8 +15,12 @@ export function Goal() {
   const { t, lang } = useLang();
   const live = useLive();
   const followers = live.followers ?? site.followersFallback;
-  const goal = nextGoal(followers);
-  const prev = goal - (goal <= 10_000 ? 1_000 : goal <= 50_000 ? 5_000 : goal <= 100_000 ? 10_000 : 50_000);
+  const { goalTarget } = useSiteData();
+  const auto = nextGoal(followers);
+  // a goal set in the dashboard wins while it's still ahead of the current count
+  const goal = goalTarget > followers ? goalTarget : auto;
+  const autoPrev = auto - (auto <= 10_000 ? 1_000 : auto <= 50_000 ? 5_000 : auto <= 100_000 ? 10_000 : 50_000);
+  const prev = goal === auto ? autoPrev : Math.min(autoPrev, Math.floor(followers / 1000) * 1000);
   const pct = Math.max(4, Math.min(100, ((followers - prev) / (goal - prev)) * 100));
   const left = goal - followers;
 
