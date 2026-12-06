@@ -1,0 +1,96 @@
+{
+  "desk_ar_live": {
+    "overflowX": 0,
+    "offenders": [
+      "SPAN.live-ticker-track L-2911 R-5",
+      "SPAN. L-2887 R-2450",
+      "SPAN. L-2402 R-1966",
+      "SPAN. L-1918 R-1482",
+      "SPAN. L-1434 R-997",
+      "SPAN. L-949 R-513",
+      "SPAN. L-465 R-29",
+      "DIV.orb orb-a L-170 R419"
+    ],
+    "dir": "rtl",
+    "status": "LIVE · مباشر الحين",
+    "has3d": true,
+    "weekToday": 1,
+    "ytCards": 3,
+    "shortsCards": 3,
+    "form": "وصل طلبك. بنرد عليك على الإيميل قريب.",
+    "modal": 1,
+    "errors": []
+  },
+  "mob_ar_off": {
+    "overflowX": 0,
+    "offenders": [
+      "DIV.cursor-ring L-117 R-83",
+      "DIV.cursor-dot L-3 R3",
+      "DIV.orb orb-a L-153 R477",
+      "DIV.orb orb-b L105 R529",
+      "DIV.orb orb-c L163 R412",
+      "DIV.hero3d L-20 R410",
+      "CANVAS. L-20 R410",
+      "DIV.absolute bottom-[11%] left-[-22%] aspect-[1000/643] w-[120%] L-63 R367"
+    ],
+    "dir": "rtl",
+    "status": "OFFLINE · غير متصل",
+    "has3d": true,
+    "weekToday": 1,
+    "ytCards": 3,
+    "shortsCards": 3,
+    "menuOpen": 1,
+    "errors": []
+  },
+  "mob_en_noapi": {
+    "overflowX": 0,
+    "offenders": [
+      "DIV.cursor-ring L-117 R-83",
+      "DIV.cursor-dot L-3 R3",
+      "DIV.orb orb-a L-54 R565",
+      "DIV.orb orb-b L-116 R320",
+      "DIV.orb orb-c L158 R404",
+      "DIV.hero3d L-20 R410",
+      "CANVAS. L-20 R410",
+      "DIV.absolute bottom-[11%] left-[-22%] aspect-[1000/643] w-[120%] L-63 R367"
+    ],
+    "dir": "ltr",
+    "status": "Couldn't check",
+    "has3d": true,
+    "weekToday": 0,
+    "ytCards": 0,
+    "shortsCards": 0,
+    "menuOpen": 1,
+    "errors": [
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "tab_ar_off": {
+    "overflowX": 0,
+    "offenders": [
+      "DIV.cursor-ring L-117 R-83",
+      "DIV.cursor-dot L-3 R3",
+      "DIV.orb orb-a L-146 R508",
+      "DIV.orb orb-b L513 R909",
+      "DIV.marquee-track L-1192 R2653",
+      "SPAN.marquee-item L-1192 R-1072",
+      "svg.[object SVGAnimatedString] L-1102 R-1084",
+      "path.[object SVGAnimatedString] L-1101 R-1085"
+    ],
+    "dir": "rtl",
+    "status": "OFFLINE · غير متصل",
+    "has3d": true,
+    "weekToday": 0,
+    "ytCards": 0,
+    "shortsCards": 0,
+    "errors": []
+  },
+  "introGone": true,
+  "tahdeer": {
+    "status": 200,
+    "title": "TU1B"
+  }
+}
