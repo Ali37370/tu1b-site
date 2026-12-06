@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ExternalLink, Eye, Gamepad2, Radio, Users } from "lucide-react";
 import { site } from "@/lib/site";
 import { useLang, useLive } from "./providers";
-import { BrandIcon, Reveal, Section, StatusBadge, fmt } from "./ui";
+import { BrandIcon, CountUp, Reveal, Section, StatusBadge, fmt } from "./ui";
 
 export function LiveSection() {
   const { t, lang } = useLang();
@@ -67,7 +67,7 @@ export function LiveSection() {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="stat">
                     <Users className="h-5 w-5 text-neon" aria-hidden />
-                    <b className="font-display text-3xl text-white md:text-4xl">{fmt(followers, lang)}</b>
+                    <b className="font-display text-3xl text-white md:text-4xl"><CountUp value={followers} lang={lang} /></b>
                     <span className="text-sm text-zinc-400">{t.live.followers}</span>
                   </div>
                   <a href={site.kickUrl} target="_blank" rel="noopener" className="stat group transition hover:border-kick">

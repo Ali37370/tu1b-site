@@ -1,10 +1,13 @@
 "use client";
 import { motion } from "framer-motion";
-import { CalendarClock, Moon } from "lucide-react";
+import { Bell, CalendarClock, Moon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { DAYS } from "@/lib/i18n";
 import { useLang, useSiteData } from "./providers";
-import { Reveal, Section } from "./ui";
+import { site } from "@/lib/site";
+import { BrandIcon, Reveal, Section } from "./ui";
+
+const wa = site.socials.find((s) => s.id === "whatsapp");
 
 /** Current weekday and minutes-of-week in Saudi time (UTC+3, no DST). */
 function riyadhNow() {
@@ -66,10 +69,28 @@ export function Schedule() {
         </Reveal>
       )}
 
-      {loaded && schedule.length === 0 ? (
-        <Reveal>
-          <p className="glass p-8 text-zinc-300">{t.schedule.empty}</p>
-        </Reveal>
+      {schedule.length === 0 ? (
+        loaded ? (
+          <Reveal>
+            <div className="glass sched-empty">
+              <span className="sched-empty-icon"><CalendarClock className="h-8 w-8" aria-hidden /></span>
+              <h3 className="font-display text-2xl font-bold text-white md:text-3xl">{t.schedule.emptyTitle}</h3>
+              <p className="max-w-md text-zinc-400">{t.schedule.empty}</p>
+              <div className="flex flex-wrap justify-center gap-3">
+                <a href={site.kickUrl} target="_blank" rel="noopener" className="btn-primary btn-lg">
+                  <Bell className="h-5 w-5" aria-hidden /> {t.schedule.emptyKick}
+                </a>
+                {wa && (
+                  <a href={wa.url} target="_blank" rel="noopener" className="btn-ghost btn-lg">
+                    <BrandIcon id="whatsapp" className="h-5 w-5" /> {t.schedule.emptyWa}
+                  </a>
+                )}
+              </div>
+            </div>
+          </Reveal>
+        ) : (
+          <div className="glass h-56 animate-pulse" aria-hidden />
+        )
       ) : (
         <ol className="week">
           {DAYS[lang].map((name, d) => {

@@ -205,3 +205,35 @@ html.is-live body { background-image: radial-gradient(60% 40% at 50% 0%, rgba(24
 .tier-gold { --tier: #f5c542; } .tier-silver { --tier: #cbd5e1; } .tier-bronze { --tier: #d08a4a; }
 .tier-gold .podium-card { box-shadow: 0 0 50px rgba(245,197,66,.18); border-color: rgba(245,197,66,.4); }
 
+
+/* scroll progress */
+.scroll-progress { position: fixed; inset-inline: 0; top: 0; z-index: 70; height: 3px; transform-origin: 0 50%; background: linear-gradient(90deg, var(--secondary), var(--primary), var(--accent)); box-shadow: 0 0 12px var(--primary); }
+[dir="rtl"] .scroll-progress { transform-origin: 100% 50%; }
+
+/* marquee bands */
+.marquee-wrap { position: relative; overflow: hidden; padding-block: 3.5rem; margin-block: -1rem; pointer-events: none; }
+.marquee { overflow: hidden; white-space: nowrap; }
+.marquee-a { transform: rotate(-2.5deg); background: linear-gradient(90deg, var(--secondary), var(--primary)); box-shadow: 0 0 50px color-mix(in srgb, var(--primary) 45%, transparent); position: relative; z-index: 2; }
+.marquee-b { transform: rotate(2deg); margin-top: -2.6rem; background: rgba(255,255,255,.04); border-block: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(6px); }
+.marquee-track { display: inline-flex; animation: marquee 40s linear infinite; }
+.marquee-rev { animation-direction: reverse; animation-duration: 55s; }
+.marquee-item { display: inline-flex; align-items: center; gap: 1.4rem; padding-inline: .7rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.1rem, 2.6vw, 1.75rem); line-height: 3.2rem; letter-spacing: .04em; color: #fff; text-transform: uppercase; }
+.marquee-b .marquee-item { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.45); }
+.marquee-star { width: 1.1rem; height: 1.1rem; color: var(--neon); flex: none; }
+.marquee-a .marquee-star { color: #fff; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* follower goal */
+.goal-card { background: radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 60%), rgba(255,255,255,.035); }
+.goal-track { height: 18px; border-radius: 999px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); overflow: hidden; }
+.goal-fill { position: relative; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--secondary), var(--primary), var(--neon)); background-size: 200% 100%; animation: goalshine 3s linear infinite; box-shadow: 0 0 24px color-mix(in srgb, var(--primary) 70%, transparent); }
+[dir="rtl"] .goal-fill { margin-inline-start: 0; }
+.goal-spark { position: absolute; inset-block: -6px; inset-inline-end: -6px; width: 30px; border-radius: 50%; background: radial-gradient(circle, #fff 0%, color-mix(in srgb, var(--neon) 80%, transparent) 30%, transparent 70%); filter: blur(1px); animation: spark 1.4s ease-in-out infinite; }
+@keyframes goalshine { to { background-position: -200% 0; } }
+@keyframes spark { 0%,100% { opacity: .7; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .goal-fill, .goal-spark { animation: none; } }
+
+/* empty schedule */
+.sched-empty { display: grid; gap: 1.25rem; justify-items: center; text-align: center; padding: 3rem 1.5rem; }
+.sched-empty-icon { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 1.5rem; color: var(--neon); background: color-mix(in srgb, var(--primary) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 40%, transparent), 0 0 40px color-mix(in srgb, var(--primary) 30%, transparent); animation: bob 3.2s ease-in-out infinite; }

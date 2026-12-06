@@ -36,7 +36,7 @@ for (const s of scenarios) {
   const H = await p.evaluate(() => document.body.scrollHeight);
   for (let y = 0; y < H; y += Math.floor(s.h * 0.7)) { await p.evaluate((yy) => window.scrollTo(0, yy), y); await p.waitForTimeout(250); }
   await p.waitForTimeout(800);
-  for (const id of ["live", "socials", "about", "legends", "content", "schedule", "sponsor"]) {
+  for (const id of ["live", "goal", "socials", "about", "legends", "content", "schedule", "sponsor"]) {
     const el = p.locator("#" + id);
     await el.scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
     await el.screenshot({ path: `${OUT}/${s.name}_${id}.png` });

@@ -53,7 +53,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-sm text-zinc-500 sm:flex-row">
           <p>© {new Date().getFullYear()} {site.name}. {t.footer.rights}.</p>
-          <p>{t.footer.by} <span className="font-bold text-zinc-300">ALI</span></p>
+          <p>{t.footer.by} <a href="https://www.instagram.com/mawqe3_sa" target="_blank" rel="noopener" className="font-bold text-zinc-300 underline-offset-4 transition hover:text-neon hover:underline" dir="ltr" translate="no">@mawqe3_sa</a></p>
         </div>
       </div>
 

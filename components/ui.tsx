@@ -1,5 +1,6 @@
 "use client";
-import { motion } from "framer-motion";
+import { animate, motion, useInView } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Coins, Heart } from "lucide-react";
 import type { ReactNode, MouseEvent, CSSProperties } from "react";
 import { BRAND_PATHS } from "@/lib/brands";
@@ -129,3 +130,18 @@ export function StatusBadge({ size = "md" }: { size?: "sm" | "md" }) {
 }
 
 export const fmt = (n: number, lang: "ar" | "en") => new Intl.NumberFormat(lang === "ar" ? "ar-SA-u-nu-latn" : "en-US").format(n);
+
+/** Number that counts up from 0 the first time it scrolls into view. */
+export function CountUp({ value, lang, className = "", duration = 1.6 }: { value: number; lang: "ar" | "en"; className?: string; duration?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { setShown(value); return; }
+    const c = animate(0, value, { duration, ease: [0.2, 0.8, 0.2, 1], onUpdate: (v) => setShown(Math.round(v)) });
+    return () => c.stop();
+  }, [inView, value, duration]);
+  return <span ref={ref} className={className}>{fmt(shown, lang)}</span>;
+}

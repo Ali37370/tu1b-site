@@ -1,6 +1,9 @@
 import { About } from "@/components/about";
 import { Content } from "@/components/content";
 import { Footer } from "@/components/footer";
+import { Goal } from "@/components/goal";
+import { Marquee } from "@/components/marquee";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { Cursor } from "@/components/cursor";
 import { Hero } from "@/components/hero";
 import { Intro } from "@/components/intro";
@@ -17,12 +20,15 @@ export default function Home() {
   return (
     <>
       <Intro />
+      <ScrollProgress />
       <Cursor />
       <Nav />
       <LiveMode />
       <main id="main">
         <Hero />
+        <Marquee />
         <LiveSection />
+        <Goal />
         <Socials />
         <About />
         <Journey />
