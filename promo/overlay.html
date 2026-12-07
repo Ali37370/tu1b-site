@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:T;src:url(fonts/Tajawal-Bold.ttf);font-weight:700}
+@font-face{font-family:T;src:url(fonts/Tajawal-Black.ttf);font-weight:900}
+@font-face{font-family:T;src:url(fonts/Tajawal-Regular.ttf);font-weight:400}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+*{box-sizing:border-box}
+#root{position:absolute;inset:0;font-family:T,sans-serif;color:#fff}
+.abs{position:absolute}
+.cap{position:absolute;left:40px;right:40px;top:1690px;height:200px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px 18px;direction:rtl}
+.w{display:inline-block;font-weight:900;font-size:70px;line-height:1.15;text-shadow:0 4px 18px rgba(0,0,0,.85),0 0 2px #000;position:relative;white-space:nowrap}
+.w.k{color:#C8F25A}
+.w .hl{position:absolute;left:-6px;right:-6px;bottom:6px;height:16px;background:#C8F25A;opacity:.35;border-radius:8px;transform-origin:right center}
+.chip{position:absolute;left:36px;height:104px;padding:0 34px 0 28px;border-radius:52px;background:rgba(17,18,20,.92);border:3px solid #C8F25A;display:flex;align-items:center;gap:20px;direction:rtl;font-weight:900;font-size:46px;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 30px rgba(200,242,90,.25)}
+.ico{width:62px;height:62px;flex:none;border-radius:50%;background:#C8F25A;display:grid;place-items:center}
+.logo{border:10px solid #C8F25A;border-radius:30px;overflow:hidden;display:flex;flex-direction:column;background:#111214}
+.logo .bar{height:52px;flex:none;background:#C8F25A;display:flex;align-items:center;gap:12px;padding:0 18px;direction:ltr}
+.logo .bar i{width:16px;height:16px;border-radius:50%;background:#111214;display:block}
+.logo .txt{flex:1;display:grid;place-items:center;font-weight:900;color:#fff;line-height:1}
+</style></head><body><div id="root"></div>
+<script>
+const $ = (h) => { const d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstChild; };
+const root = document.getElementById("root");
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const p = (t, a, b) => cl((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+// ---------- captions (voice timings) ----------
+const LINES = [
+  [0.6, 3.3, "تحتاج موقع مرتب، كل أمورك فيه؟", ["موقع"]],
+  [3.7, 5.86, "فقط اطلب، واحنا ننفّذ", ["ننفّذ"]],
+  [7.2, 9.34, "تحتاج منيو مطعمك بشكل فخم؟", ["منيو", "فخم؟"]],
+  [9.7, 11.84, "فقط اطلب، واحنا ننفّذ", ["ننفّذ"]],
+  [15.6, 16.93, "وهذا من شغلنا", ["شغلنا"]],
+  [17.25, 18.59, "موقع الستريمر تيوب", ["تيوب"]],
+  [18.8, 22.1, "لايف مباشر، هدف المتابعين، والجدول", []],
+  [22.1, 23.25, "بمكان واحد", ["واحد"]],
+  [25.0, 27.13, "تبي مثله؟ راسلنا خاص", ["راسلنا", "خاص"]],
+];
+const caps = LINES.map(([s, e, text, keys], i) => {
+  const box = $(`<div class="cap"></div>`); root.appendChild(box);
+  const words = text.split(" ");
+  const tot = words.reduce((a, w) => a + w.length + 2, 0);
+  let acc = 0; const span = (e - s) * 0.8;
+  const ws = words.map((w) => {
+    const k = keys.includes(w);
+    const el = $(`<span class="w${k ? " k" : ""}">${k ? '<span class="hl"></span>' : ""}${w}</span>`);
+    box.appendChild(el);
+    const at = s + (acc / tot) * span; acc += w.length + 2;
+    return { el, at, k, hl: el.querySelector(".hl") };
+  });
+  const next = LINES[i + 1] ? LINES[i + 1][0] : 99;
+  const out = Math.min(next, i === 3 ? 12.1 : i === 8 ? 27.2 : next) - 0.02;
+  return { box, ws, s, out };
+});
+function renderCaps(t) {
+  for (const c of caps) {
+    const vis = t >= c.s - 0.05 && t < c.out;
+    c.box.style.display = vis ? "flex" : "none";
+    if (!vis) continue;
+    const o = 1 - p(t, c.out - 0.18, c.out);
+    for (const w of c.ws) {
+      const k = p(t, w.at, w.at + 0.28);
+      w.el.style.opacity = (cl(k * 2) * o).toFixed(3);
+      w.el.style.transform = `translateY(${(1 - eo(k)) * 40 - (1 - o) * 30}px) scale(${0.6 + 0.4 * back(k)})`;
+      w.el.style.filter = `blur(${(1 - k) * 8}px)`;
+      if (w.hl) w.hl.style.transform = `scaleX(${eo(p(t, w.at + 0.15, w.at + 0.5))})`;
+    }
+  }
+}
+
+// ---------- brand chip (top, part 1) ----------
+const brand = $(`<div class="abs" style="top:70px;left:0;right:0;display:flex;justify-content:center"><div style="display:flex;align-items:center;gap:22px;padding:16px 34px 16px 20px;border-radius:60px;background:rgba(17,18,20,.85);border:2px solid rgba(200,242,90,.5)">
+<div class="logo" style="width:96px;height:68px;border-width:5px;border-radius:14px"><div class="bar" style="height:16px;gap:5px;padding:0 7px"><i style="width:6px;height:6px"></i><i style="width:6px;height:6px"></i><i style="width:6px;height:6px"></i></div><div class="txt" style="font-size:20px">موقع</div></div>
+<div style="font-weight:900;font-size:44px;direction:ltr">@mawqe3_sa</div></div></div>`);
+root.appendChild(brand);
+
+// ---------- DM check badges (after "فقط اطلب") ----------
+function mkBadge() {
+  const b = $(`<div class="abs" style="width:190px;height:190px;border-radius:50%;background:#C8F25A;box-shadow:0 0 60px rgba(200,242,90,.6);display:grid;place-items:center">
+  <svg width="120" height="120" viewBox="0 0 120 120"><path d="M28 62 L52 86 L94 36" fill="none" stroke="#111214" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="110" stroke-dashoffset="110"/></svg></div>`);
+  root.appendChild(b); return b;
+}
+const badges = [[mkBadge(), 4.6, 6.9, 760, 1260], [mkBadge(), 10.6, 12.0, 130, 1260]];
+function renderBadges(t) {
+  for (const [b, s, e, x, y] of badges) {
+    const vis = t >= s && t < e; b.style.display = vis ? "grid" : "none"; if (!vis) continue;
+    const k = p(t, s, s + 0.4), o = 1 - p(t, e - 0.25, e);
+    b.style.left = x + "px"; b.style.top = y + "px";
+    b.style.transform = `scale(${back(k) * (0.7 + 0.3 * o)}) rotate(${(1 - k) * -40}deg)`;
+    b.style.opacity = o;
+    b.querySelector("path").setAttribute("stroke-dashoffset", 110 * (1 - eo(p(t, s + 0.25, s + 0.7))));
+  }
+}
+
+// ---------- price badge in the gap ----------
+const price = $(`<div class="abs" style="left:0;right:0;top:1560px;display:flex;justify-content:center;direction:rtl">
+<div style="display:flex;align-items:center;gap:26px;padding:18px 50px;border-radius:40px;background:#C8F25A;color:#111214;box-shadow:0 0 80px rgba(200,242,90,.5)">
+<div style="font-weight:700;font-size:48px;line-height:1.1;text-align:center">يبدأ<br>من</div>
+<div id="pn" style="font-weight:900;font-size:170px;line-height:1;direction:ltr">39</div>
+<div style="font-weight:900;font-size:64px">ريال</div></div></div>`);
+root.appendChild(price);
+function renderPrice(t) {
+  const s = 12.15, e = 14.7; const vis = t >= s && t < e; price.style.display = vis ? "flex" : "none"; if (!vis) return;
+  const k = p(t, s, s + 0.45), o = 1 - p(t, e - 0.2, e);
+  price.style.transform = `translateY(${(1 - eo(k)) * 160}px) scale(${0.85 + 0.15 * back(k)})`; price.style.opacity = Math.min(cl(k * 2), o);
+  price.querySelector("#pn").textContent = String(Math.round(39 * eo(p(t, s + 0.1, s + 0.9))));
+}
+
+// ---------- transition wipe (15s) ----------
+const wipe = $(`<div class="abs" style="top:-200px;height:2320px;width:1500px;background:#C8F25A;display:grid;place-items:center"></div>`);
+const wipeLogo = $(`<div class="logo" style="width:420px;height:290px;border-color:#111214"><div class="bar" style="background:#111214"><i style="background:#C8F25A"></i><i style="background:#C8F25A"></i><i style="background:#C8F25A"></i></div><div class="txt" style="font-size:96px;color:#111214;background:#C8F25A">موقع</div></div>`);
+wipe.appendChild(wipeLogo); root.appendChild(wipe);
+function renderWipe(t) {
+  const s = 14.45, e = 15.55; const vis = t >= s && t < e; wipe.style.display = vis ? "grid" : "none"; if (!vis) return;
+  // enters from right, covers by 14.85, holds, exits to left by 15.55
+  let x;
+  if (t < 14.85) x = 1080 - eio(p(t, s, 14.85)) * (1080 + 210);
+  else if (t < 15.15) x = -210;
+  else x = -210 - eio(p(t, 15.15, e)) * 1700;
+  wipe.style.left = x + "px"; wipe.style.transform = "skewX(-8deg)";
+  const lk = p(t, 14.7, 15.0);
+  wipeLogo.style.transform = `skewX(8deg) scale(${0.6 + 0.4 * back(lk)})`; wipeLogo.style.opacity = cl(lk * 2);
+}
+
+// ---------- part 2 title ----------
+const title = $(`<div class="abs" style="top:40px;left:0;right:0;height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+<div id="tt" style="font-weight:900;font-size:120px;color:#C8F25A;line-height:1;text-shadow:0 0 40px rgba(200,242,90,.35)">من شغلنا</div>
+<div id="tl" style="height:10px;width:360px;border-radius:6px;background:#C8F25A"></div></div>`);
+root.appendChild(title);
+const handle = $(`<div class="abs" style="top:40px;left:0;right:0;height:210px;display:grid;place-items:center;font-weight:900;font-size:104px;direction:ltr">@mawqe3_sa</div>`);
+root.appendChild(handle);
+function renderTitle(t) {
+  const vis = t >= 15.2 && t < 24.9; title.style.display = vis ? "flex" : "none";
+  if (vis) {
+    const k = p(t, 15.25, 15.75), o = 1 - p(t, 24.6, 24.9);
+    const tt = title.querySelector("#tt"); tt.style.transform = `translateY(${(1 - eo(k)) * -80}px) scale(${0.8 + 0.2 * back(k)})`; tt.style.opacity = Math.min(cl(k * 2), o);
+    title.querySelector("#tl").style.transform = `scaleX(${eo(p(t, 15.55, 16.0)) * o})`;
+  }
+  const hv = t >= 24.85 && t < 27.3; handle.style.display = hv ? "grid" : "none";
+  if (hv) { const k = p(t, 24.85, 25.3); handle.style.opacity = Math.min(cl(k * 2), 1 - p(t, 27.0, 27.3)); handle.style.transform = `scale(${0.7 + 0.3 * back(k)})`; }
+}
+
+// ---------- feature chips (part 2) ----------
+const ICO = {
+  live: `<div style="width:26px;height:26px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 6px rgba(255,59,59,.35)" class="pulse"></div>`,
+  goal: `<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#111214" stroke-width="5"/><circle cx="20" cy="20" r="8" fill="none" stroke="#111214" stroke-width="5"/><circle cx="20" cy="20" r="2.5" fill="#111214"/></svg>`,
+  cal: `<svg width="40" height="40" viewBox="0 0 40 40"><rect x="5" y="8" width="30" height="27" rx="5" fill="none" stroke="#111214" stroke-width="5"/><path d="M5 17 H35 M13 4 V11 M27 4 V11" stroke="#111214" stroke-width="5" stroke-linecap="round"/></svg>`,
+};
+const chips = [
+  ["لايف مباشر", "live", 18.8, 760],
+  ["هدف المتابعين", "goal", 20.1, 900],
+  ["الجدول", "cal", 21.4, 1040],
+].map(([txt, ic, s, y]) => { const c = $(`<div class="chip" style="top:${y}px"><div class="ico" style="${ic === "live" ? "background:#2a0d0d" : ""}">${ICO[ic]}</div><span>${txt}</span></div>`); root.appendChild(c); return { c, s, y, ic }; });
+function renderChips(t) {
+  for (const ch of chips) {
+    const e = 24.6; const vis = t >= ch.s && t < e; ch.c.style.display = vis ? "flex" : "none"; if (!vis) continue;
+    const k = p(t, ch.s, ch.s + 0.45), o = 1 - p(t, e - 0.3, e);
+    ch.c.style.transform = `translateX(${(1 - back(k)) * -420}px) scale(${0.9 + 0.1 * o})`; ch.c.style.opacity = Math.min(cl(k * 2), o);
+    if (ch.ic === "live") { const ph = ((t - ch.s) % 1); ch.c.querySelector(".pulse").style.boxShadow = `0 0 0 ${4 + ph * 14}px rgba(255,59,59,${0.5 * (1 - ph)})`; }
+  }
+}
+
+// ---------- end card ----------
+const end = $(`<div class="abs" style="inset:0;background:#111214;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px">
+<div id="el" class="logo" style="width:520px;height:350px"><div class="bar" style="height:70px;gap:16px;padding:0 24px"><i style="width:22px;height:22px"></i><i style="width:22px;height:22px"></i><i style="width:22px;height:22px"></i></div><div class="txt" style="font-size:130px">موقع</div></div>
+<div id="en" style="font-weight:900;font-size:86px">مصمم مواقع</div>
+<div id="eh" style="font-weight:700;font-size:64px;color:#bfc2b8;direction:ltr">@mawqe3_sa</div>
+<div id="eb" style="margin-top:20px;padding:30px 70px;border-radius:70px;background:#C8F25A;color:#111214;font-weight:900;font-size:70px">للطلب راسلنا خاص</div></div>`);
+root.appendChild(end);
+function renderEnd(t) {
+  const s = 27.25; const vis = t >= s; end.style.display = vis ? "flex" : "none"; if (!vis) return;
+  end.style.background = `rgba(17,18,20,${eo(p(t, s, s + 0.35))})`;
+  const it = (id, a) => { const k = p(t, a, a + 0.45); const el = end.querySelector(id); el.style.opacity = cl(k * 2); el.style.transform = `translateY(${(1 - eo(k)) * 60}px) scale(${0.7 + 0.3 * back(k)})`; };
+  it("#el", s + 0.15); it("#en", s + 0.45); it("#eh", s + 0.6); it("#eb", s + 0.8);
+  const pulse = 1 + 0.04 * Math.sin(Math.max(0, t - (s + 1.3)) * 7);
+  if (t > s + 1.3) end.querySelector("#eb").style.transform = `scale(${pulse})`;
+}
+
+window.renderAt = (t) => {
+  brand.style.display = t < 14.6 ? "flex" : "none";
+  if (t < 14.6) { const k = p(t, 0.1, 0.6); brand.style.opacity = Math.min(cl(k * 2), 1 - p(t, 14.3, 14.6)); brand.style.transform = `translateY(${(1 - eo(k)) * -120}px)`; }
+  renderCaps(t); renderBadges(t); renderPrice(t); renderWipe(t); renderTitle(t); renderChips(t); renderEnd(t);
+};
+window.renderAt(0);
+</script></body></html>
