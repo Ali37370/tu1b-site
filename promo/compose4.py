@@ -24,7 +24,7 @@ if music:
 filt.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:dropout_transition=0,atrim=0:30[out]")
 run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(filt), "-map", "[out]", "-ar", "44100", "-ac", "2", f"{OUT}/voice.wav"])
 run(["ffmpeg", "-v", "error", "-y", "-i", f"{OUT}/b1.mp4", "-i", f"{OUT}/b2.mp4", "-framerate", "30", "-i", f"{ROOT}/ov/%04d.png", "-i", f"{OUT}/voice.wav",
-     "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[b];[b][2:v]overlay=0:0:shortest=1[v]", "-map", "[v]", "-map", "3:a", "-t", "30",
+     "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[b];[2:v]format=rgba,setpts=N/30/TB[o];[b][o]overlay=0:0:eof_action=pass:format=auto[v]", "-map", "[v]", "-map", "3:a", "-t", "30",
      "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{OUT}/mawqe3_ad.mp4"])
 for tt in [1, 4, 8, 13, 15, 17, 21, 26, 29]:
     run(["ffmpeg", "-v", "error", "-y", "-ss", str(tt), "-i", f"{OUT}/mawqe3_ad.mp4", "-frames:v", "1", "-vf", "scale=300:-1", f"{OUT}/thumb_{tt:02d}.jpg"])
