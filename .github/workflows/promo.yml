@@ -1,0 +1,35 @@
+name: promo
+on:
+  push:
+    branches: [promo-assets]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          npm init -y > /dev/null && npm install --no-save --no-audit --no-fund playwright@1.48.2 > /dev/null 2>&1
+          npx playwright install --with-deps chromium > /dev/null 2>&1
+      - name: Record scroll
+        run: mkdir -p out && node promo/record.mjs 2>&1 | tee out/record.log
+      - name: Compose
+        run: bash promo/compose.sh 2>&1 | tee -a out/compose.log
+      - name: Publish
+        if: always()
+        run: |
+          mkdir -p out && echo "sha=${{ github.sha }} ok=${{ job.status }}" > out/STATUS
+          cp frames/0000.png out/f0000.png 2>/dev/null || true
+          cd out
+          git init -q -b promo-out
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -qm "promo ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" promo-out
