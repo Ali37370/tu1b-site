@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "out")
 os.makedirs(OUT, exist_ok=True)
 VOICE = os.environ.get("TTS_VOICE", "ar-SA-HamedNeural")
-RATE = os.environ.get("TTS_RATE", "-4%")
+RATE = os.environ.get("TTS_RATE", "+0%")
 
 # (part, text, caption png, earliest start)
 LINES = [
@@ -21,7 +21,7 @@ LINES = [
     (2, "بمكان واحد.", "cap4.png", 0.0),
     (2, "تبي مثله؟ راسلنا خاص.", "cap5.png", 10.0),
 ]
-GAP = 0.35
+GAP = 0.3
 
 def run(cmd):
     print("+", " ".join(cmd)[:200], flush=True)
@@ -34,11 +34,16 @@ async def tts():
     for i, (_, text, _, _) in enumerate(LINES):
         await edge_tts.Communicate(text, VOICE, rate=RATE).save(f"{HERE}/l{i}.mp3")
 asyncio.run(tts())
+# trim leading/trailing silence so durations are exact
+for i in range(len(LINES)):
+    run(["ffmpeg", "-v", "error", "-y", "-i", f"{HERE}/l{i}.mp3", "-af",
+         "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur=0.05",
+         "-ar", "44100", "-ac", "1", f"{HERE}/l{i}.wav"])
 
 sched = {1: [], 2: []}
 t = {1: 0.0, 2: 0.0}
 for i, (part, text, png, earliest) in enumerate(LINES):
-    d = dur(f"{HERE}/l{i}.mp3")
+    d = dur(f"{HERE}/l{i}.wav")
     s = max(earliest, t[part])
     sched[part].append({"i": i, "png": png, "start": round(s, 2), "end": round(s + d, 2), "text": text})
     t[part] = s + d + GAP
@@ -59,7 +64,7 @@ def part(n, base_inputs, base_filter, out):
         last = f"c{j}"; k += 1
     ain = []
     for j, it in enumerate(items):
-        inputs += ["-i", f"{HERE}/l{it['i']}.mp3"]
+        inputs += ["-i", f"{HERE}/l{it['i']}.wav"]
         ms = int(it["start"] * 1000)
         filt += f";[{k}:a]aresample=44100,adelay={ms}|{ms},apad[a{j}]"
         ain.append(f"[a{j}]"); k += 1
