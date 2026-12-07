@@ -19,10 +19,11 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           npm init -y > /dev/null && npm install --no-save --no-audit --no-fund playwright@1.48.2 > /dev/null 2>&1
           npx playwright install --with-deps chromium > /dev/null 2>&1
+          pip install -q edge-tts
       - name: Record scroll
         run: mkdir -p out && node promo/record.mjs 2>&1 | tee out/record.log
       - name: Compose
-        run: bash promo/compose.sh 2>&1 | tee -a out/compose.log
+        run: python3 promo/compose2.py 2>&1 | tee -a out/compose.log
       - name: Publish
         if: always()
         run: |
