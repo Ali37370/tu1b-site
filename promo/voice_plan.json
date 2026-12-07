@@ -1,0 +1,12 @@
+{"1": [
+  {"wav": "v0.wav", "start": 0.6, "caps": [["p1.png", 0.6, 3.6]]},
+  {"wav": "v1.wav", "start": 3.7, "caps": [["p2.png", 3.7, 7.1]]},
+  {"wav": "v2.wav", "start": 7.2, "caps": [["p3.png", 7.2, 9.6]]},
+  {"wav": "v3.wav", "start": 9.7, "caps": [["p4.png", 9.7, 15]]}
+ ],
+ "2": [
+  {"wav": "v4.wav", "start": 0.6, "caps": [["cap1.png", 0.6, 2.2]]},
+  {"wav": "v5.wav", "start": 2.25, "caps": [["cap2.png", 2.25, 3.75]]},
+  {"wav": "v6.wav", "start": 3.8, "caps": [["cap3.png", 3.8, 7.05], ["cap4.png", 7.05, 9.9]]},
+  {"wav": "v7.wav", "start": 10.0, "caps": [["cap5.png", 10.0, 15]]}
+ ]}

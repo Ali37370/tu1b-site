@@ -23,7 +23,7 @@ jobs:
       - name: Record scroll
         run: mkdir -p out && node promo/record.mjs 2>&1 | tee out/record.log
       - name: Compose
-        run: python3 promo/compose2.py 2>&1 | tee -a out/compose.log
+        run: python3 promo/compose3.py 2>&1 | tee -a out/compose.log
       - name: Publish
         if: always()
         run: |
