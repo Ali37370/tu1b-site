@@ -23,8 +23,15 @@ if music:
     ins += ["-i", f"{HERE}/music.mp3"]; filt.append(f"[{k}:a]aresample=44100,volume=0.18,apad[m]"); mix.append("[m]"); k += 1
 filt.append(f"{''.join(mix)}amix=inputs={len(mix)}:normalize=0:dropout_transition=0,atrim=0:30[out]")
 run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(filt), "-map", "[out]", "-ar", "44100", "-ac", "2", f"{OUT}/voice.wav"])
-run(["ffmpeg", "-v", "error", "-y", "-i", f"{OUT}/b1.mp4", "-i", f"{OUT}/b2.mp4", "-framerate", "30", "-i", f"{ROOT}/ov/%04d.png", "-i", f"{OUT}/voice.wav",
-     "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[b];[2:v]format=rgba,setpts=N/30/TB[o];[b][o]overlay=0:0:eof_action=pass:format=auto[v]", "-map", "[v]", "-map", "3:a", "-t", "30",
+import glob
+print("ov frames", len(glob.glob(f"{ROOT}/ov/*.png")), flush=True)
+for n, (b, start) in enumerate(((f"{OUT}/b1.mp4", 0), (f"{OUT}/b2.mp4", 450)), 1):
+    run(["ffmpeg", "-v", "warning", "-y", "-i", b, "-thread_queue_size", "512", "-framerate", "30", "-start_number", str(start), "-i", f"{ROOT}/ov/%04d.png",
+         "-filter_complex", "[1:v]format=rgba[o];[0:v][o]overlay=0:0:eof_action=pass[v]", "-map", "[v]", "-frames:v", "450",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", "-r", "30", f"{OUT}/o{n}.mp4"])
+    run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=nb_frames,duration", "-of", "csv=p=0", f"{OUT}/o{n}.mp4"])
+run(["ffmpeg", "-v", "warning", "-y", "-i", f"{OUT}/o1.mp4", "-i", f"{OUT}/o2.mp4", "-i", f"{OUT}/voice.wav",
+     "-filter_complex", "[0:v][1:v]concat=n=2:v=1:a=0[v]", "-map", "[v]", "-map", "2:a", "-t", "30",
      "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{OUT}/mawqe3_ad.mp4"])
 for tt in [1, 4, 8, 13, 15, 17, 21, 26, 29]:
     run(["ffmpeg", "-v", "error", "-y", "-ss", str(tt), "-i", f"{OUT}/mawqe3_ad.mp4", "-frames:v", "1", "-vf", "scale=300:-1", f"{OUT}/thumb_{tt:02d}.jpg"])
