@@ -1,5 +1,5 @@
-cap1.png 0.2 3.0
-cap2.png 3.0 4.8
-cap3.png 4.8 7.0
-cap4.png 7.0 8.2
-cap5.png 8.2 15
+cap1.png 0.8 3.0
+cap2.png 3.05 5.1
+cap3.png 5.15 9.0
+cap4.png 9.05 10.6
+cap5.png 10.65 15

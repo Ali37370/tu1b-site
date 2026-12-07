@@ -13,6 +13,16 @@ await p.waitForTimeout(3500);
 // warm up: scroll through once so lazy images load, then back to top
 const H = await p.evaluate(() => document.documentElement.scrollHeight);
 for (let y = 0; y < H; y += 500) { await p.evaluate((yy) => window.scrollTo({ top: yy, behavior: "instant" }), y); await p.waitForTimeout(120); }
+const removed = await p.evaluate(() => {
+  const out = [];
+  const kill = (el) => { out.push(el.tagName + "." + String(el.className).slice(0, 40)); el.remove(); };
+  document.querySelectorAll("iframe").forEach((f) => { if (!/kick|youtube/.test(f.src || "")) kill(f); });
+  document.querySelectorAll("body *").forEach((el) => { if (/^NETLIFY/i.test(el.tagName) || /netlify/i.test(el.id || "")) kill(el); });
+  [...document.querySelectorAll("body *")].filter((el) => /Powered by Netlify/i.test(el.textContent || "") && el.children.length < 6).forEach((el) => { let a = el; while (a.parentElement && a.parentElement !== document.body && getComputedStyle(a).position !== "fixed") a = a.parentElement; kill(a); });
+  return out;
+});
+console.log("removed", removed);
+await p.addStyleTag({ content: "[class*=netlify i],[id*=netlify i]{display:none!important}" });
 await p.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" })); await p.waitForTimeout(1500);
 const top = (id) => p.evaluate((i) => { const e = document.getElementById(i); return e ? e.getBoundingClientRect().top + scrollY - 70 : null; }, id);
 const vh = 734;
