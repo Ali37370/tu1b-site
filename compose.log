@@ -1,0 +1,21 @@
++ ffmpeg -v error -y -i /home/runner/work/tu1b-site/tu1b-site/promo/part1_src.mp4 -vf scale=1080:1920,fps=30,setsar=1 -t 15 -an -c:v libx264 -preset medium -crf 1
++ ffmpeg -v error -y -framerate 30 -i /home/runner/work/tu1b-site/tu1b-site/promo/../frames/%04d.png -i /home/runner/work/tu1b-site/tu1b-site/promo/frame.png -fil
++ ffmpeg -v error -y -i /home/runner/work/tu1b-site/tu1b-site/promo/v0.wav -i /home/runner/work/tu1b-site/tu1b-site/promo/v1.wav -i /home/runner/work/tu1b-site/tu
+ov frames 900
++ ffmpeg -v warning -y -i /home/runner/work/tu1b-site/tu1b-site/promo/../out/b1.mp4 -thread_queue_size 512 -framerate 30 -start_number 0 -i /home/runner/work/tu1b
++ ffprobe -v error -select_streams v -show_entries stream=nb_frames,duration -of csv=p=0 /home/runner/work/tu1b-site/tu1b-site/promo/../out/o1.mp4
+15.000000,450
++ ffmpeg -v warning -y -i /home/runner/work/tu1b-site/tu1b-site/promo/../out/b2.mp4 -thread_queue_size 512 -framerate 30 -start_number 450 -i /home/runner/work/tu
++ ffprobe -v error -select_streams v -show_entries stream=nb_frames,duration -of csv=p=0 /home/runner/work/tu1b-site/tu1b-site/promo/../out/o2.mp4
+15.000000,450
++ ffmpeg -v warning -y -i /home/runner/work/tu1b-site/tu1b-site/promo/../out/o1.mp4 -i /home/runner/work/tu1b-site/tu1b-site/promo/../out/o2.mp4 -i /home/runner/w
+[aist#2:0/pcm_s16le @ 0x61605ad5f580] Guessed Channel Layout: stereo
++ ffmpeg -v error -y -ss 1 -i /home/runner/work/tu1b-site/tu1b-site/promo/../out/mawqe3_ad.mp4 -frames:v 1 -vf scale=300:-1 /home/runner/work/tu1b-site/tu1b-site/
++ ffmpeg -v error -y -ss 4 -i /home/runner/work/tu1b-site/tu1b-site/promo/../out/mawqe3_ad.mp4 -frames:v 1 -vf scale=300:-1 /home/runner/work/tu1b-site/tu1b-site/
++ ffmpeg -v error -y -ss 8 -i /home/runner/work/tu1b-site/tu1b-site/promo/../out/mawqe3_ad.mp4 -frames:v 1 -vf scale=300:-1 /home/runner/work/tu1b-site/tu1b-site/
++ ffmpeg -v error -y -ss 13 -i /home/runner/work/tu1b-site/tu1b-site/promo/../out/mawqe3_ad.mp4 -frames:v 1 -vf scale=300:-1 /home/runner/work/tu1b-site/tu1b-site
++ ffmpeg -v error -y -ss 15 -i /home/runner/work/tu1b-site/tu1b-site/promo/../out/mawqe3_ad.mp4 -frames:v 1 -vf scale=300:-1 /home/runner/work/tu1b-site/tu1b-site
++ ffmpeg -v error -y -ss 17 -i /home/runner/work/tu1b-site/tu1b-site/promo/../out/mawqe3_ad.mp4 -frames:v 1 -vf scale=300:-1 /home/runner/work/tu1b-site/tu1b-site
++ ffmpeg -v error -y -ss 21 -i /home/runner/work/tu1b-site/tu1b-site/promo/../out/mawqe3_ad.mp4 -frames:v 1 -vf scale=300:-1 /home/runner/work/tu1b-site/tu1b-site
++ ffmpeg -v error -y -ss 26 -i /home/runner/work/tu1b-site/tu1b-site/promo/../out/mawqe3_ad.mp4 -frames:v 1 -vf scale=300:-1 /home/runner/work/tu1b-site/tu1b-site
++ ffmpeg -v error -y -ss 29 -i /home/runner/work/tu1b-site/tu1b-site/promo/../out/mawqe3_ad.mp4 -frames:v 1 -vf scale=300:-1 /home/runner/work/tu1b-site/tu1b-site
