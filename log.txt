@@ -1,0 +1,40 @@
+out/osamah_pic.webp: RIFF (little-endian) data, Web/P image, VP8 encoding, 350x350, Scaling: [none]x[none], YUV color, decoders should clamp
+conv fail osamah_pic
+out/khalid_pic.webp: RIFF (little-endian) data, Web/P image, VP8 encoding, 350x350, Scaling: [none]x[none], YUV color, decoders should clamp
+conv fail khalid_pic
+out/turki_pic.webp: RIFF (little-endian) data, Web/P image, VP8 encoding, 350x350, Scaling: [none]x[none], YUV color, decoders should clamp
+conv fail turki_pic
+out/osama3tq_pic.webp: RIFF (little-endian) data, Web/P image, with alpha, 349+1x349+1
+conv fail osama3tq_pic
+out/osamah_banner.webp: RIFF (little-endian) data, Web/P image, VP8 encoding, 1200x675, Scaling: [none]x[none], YUV color, decoders should clamp
+conv fail osamah_banner
+out/khalid_banner.webp: RIFF (little-endian) data, Web/P image, VP8 encoding, 1200x675, Scaling: [none]x[none], YUV color, decoders should clamp
+conv fail khalid_banner
+out/turki_banner.webp: RIFF (little-endian) data, Web/P image, EXIF metadata, 1199+1x674+1
+conv fail turki_banner
+out/osama3tq_banner.webp: RIFF (little-endian) data, Web/P image, EXIF metadata, 1199+1x673+1
+conv fail osama3tq_banner
+out/osamah_cover.webp: PNG image data, 2100 x 700, 8-bit/color RGBA, non-interlaced
+conv fail osamah_cover
+out/khalid_cover.webp: PNG image data, 1280 x 426, 8-bit/color RGBA, non-interlaced
+conv fail khalid_cover
+out/turki_cover.webp: PNG image data, 2560 x 1440, 8-bit/color RGB, non-interlaced
+conv fail turki_cover
+out/osama3tq_cover.webp: PNG image data, 3000 x 335, 8-bit/color RGBA, non-interlaced
+conv fail osama3tq_cover
+total 4832
+drwxr-xr-x 2 runner runner    4096 Dec  8 06:13 .
+drwxr-xr-x 5 runner runner    4096 Dec  8 06:13 ..
+-rw-r--r-- 1 runner runner   19062 Dec  8 06:13 khalid_banner.webp
+-rw-r--r-- 1 runner runner  144260 Dec  8 06:13 khalid_cover.webp
+-rw-r--r-- 1 runner runner    9616 Dec  8 06:13 khalid_pic.webp
+-rw-r--r-- 1 runner runner    1596 Dec  8 06:13 log.txt
+-rw-r--r-- 1 runner runner   21950 Dec  8 06:13 osama3tq_banner.webp
+-rw-r--r-- 1 runner runner  318086 Dec  8 06:13 osama3tq_cover.webp
+-rw-r--r-- 1 runner runner   12624 Dec  8 06:13 osama3tq_pic.webp
+-rw-r--r-- 1 runner runner   40580 Dec  8 06:13 osamah_banner.webp
+-rw-r--r-- 1 runner runner  383832 Dec  8 06:13 osamah_cover.webp
+-rw-r--r-- 1 runner runner    7160 Dec  8 06:13 osamah_pic.webp
+-rw-r--r-- 1 runner runner   23874 Dec  8 06:13 turki_banner.webp
+-rw-r--r-- 1 runner runner 3919923 Dec  8 06:13 turki_cover.webp
+-rw-r--r-- 1 runner runner   11936 Dec  8 06:13 turki_pic.webp
