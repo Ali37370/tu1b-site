@@ -9,16 +9,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download
+      - name: Fetch Kick data
         run: |
           mkdir -p out
-          while read n u; do
-            curl -sSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36" -H "Referer: https://kick.com/" -o "out/$n.webp" "$u" || echo "fail $n"
-            file "out/$n.webp" | tee -a out/log.txt
-            ffmpeg -v error -y -i "out/$n.webp" -vf "scale='min(1200,iw)':-2" -q:v 3 "out/$n.jpg" && rm "out/$n.webp" || echo "conv fail $n" >> out/log.txt
-          done < urls.txt
-          ls -la out | tee -a out/log.txt
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+          for s in osamah iikhd7 turkikhalil osama3tq; do
+            code=$(curl -sS -A "$UA" -H "Accept: application/json" -H "Referer: https://kick.com/$s" -o "out/clips_$s.json" -w "%{http_code}" "https://kick.com/api/v2/channels/$s/clips?sort=view&time=all")
+            echo "$s clips $code $(wc -c < out/clips_$s.json)" | tee -a out/log.txt
+            code=$(curl -sS -A "$UA" -H "Accept: application/json" -o "out/ch_$s.json" -w "%{http_code}" "https://kick.com/api/v2/channels/$s")
+            echo "$s channel $code $(wc -c < out/ch_$s.json)" | tee -a out/log.txt
+          done
+          python3 - <<'PY'
+          import json,glob,urllib.request,os
+          for f in glob.glob('out/clips_*.json'):
+              try:
+                  d=json.load(open(f)); s=f[10:-5]
+                  for c in d.get('clips',[])[:8]:
+                      t=c['thumbnail_url']; n=f"out/th_{c['id']}.webp"
+                      req=urllib.request.Request(t,headers={'User-Agent':'Mozilla/5.0','Referer':'https://kick.com/'})
+                      try: open(n,'wb').write(urllib.request.urlopen(req,timeout=20).read())
+                      except Exception as e: print('thumb fail',e)
+              except Exception as e: print(f,'bad',e)
+          PY
       - name: Publish
         run: |
-          cd out && git init -q -b villa-out && git config user.name ci && git config user.email ci@users.noreply.github.com
-          git add -A && git commit -qm assets && git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" villa-out
+          cd out && git init -q -b villa-data && git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -qm data && git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" villa-data
