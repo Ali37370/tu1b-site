@@ -1,0 +1,23 @@
+name: villa-cors
+on:
+  push:
+    branches: [villa-cors]
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check
+        run: |
+          mkdir -p out
+          for u in https://clips.kick.com/clips/77/clip_01M1CB10R9RCNBYQBX1ABZY5GH/playlist.m3u8 ; do
+            echo "== $u" >> out/log.txt
+            curl -sS -D - -o out/pl.m3u8 -H "Origin: https://villa-site.netlify.app" "$u" >> out/log.txt 2>&1
+            echo "--- body" >> out/log.txt; head -20 out/pl.m3u8 >> out/log.txt
+            seg=$(grep -v '^#' out/pl.m3u8 | head -1)
+            base=${u%/*}
+            echo "== seg $base/$seg" >> out/log.txt
+            curl -sS -D - -o /dev/null -r 0-100 -H "Origin: https://villa-site.netlify.app" "$base/$seg" >> out/log.txt 2>&1
+          done
+          cd out && git init -q -b villa-cors-out && git config user.name ci && git config user.email ci@users.noreply.github.com && git add -A && git commit -qm d && git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" villa-cors-out
