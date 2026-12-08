@@ -1,0 +1,59 @@
+== https://clips.kick.com/clips/77/clip_01M1CB10R9RCNBYQBX1ABZY5GH/playlist.m3u8
+HTTP/2 200 
+content-type: application/octet-stream
+content-length: 6736
+server: AmazonS3
+date: Tue, 08 Dec 2026 15:32:43 GMT
+last-modified: Mon, 31 Aug 2026 16:39:28 GMT
+etag: "9139a13d1434f16198b71b607ce2a50f"
+x-amz-server-side-encryption: aws:kms
+x-amz-version-id: FiUP8Xzn_ASqobsQQN91vRLLhZVcuDjE
+accept-ranges: bytes
+x-cache: Miss from cloudfront
+via: 1.1 b759f23c16bba8ccc38a38360eb23326.cloudfront.net (CloudFront)
+x-amz-cf-pop: PHX52-P2
+alt-svc: h3=":443"; ma=86400
+x-amz-cf-id: oDOPht-lDgj55RIHdxZJjVA_8LvuUdpfMQJbYmDzcVnbzsDhOpoKbQ==
+access-control-allow-origin: *
+access-control-expose-headers: *
+
+--- body
+#EXTM3U
+#EXT-X-VERSION:4
+#EXT-X-MEDIA-SEQUENCE:0
+#EXT-X-TARGETDURATION:2
+#EXT-X-PROGRAM-DATE-TIME:2026-08-31T16:37:01.246Z
+#EXT-X-BYTERANGE:2108796@2108420
+#EXTINF:2.000,
+107.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-08-31T16:37:03.246Z
+#EXT-X-BYTERANGE:2108796@4217216
+#EXTINF:2.000,
+107.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-08-31T16:37:05.246Z
+#EXT-X-BYTERANGE:2109548@6326012
+#EXTINF:2.000,
+107.ts
+#EXT-X-PROGRAM-DATE-TIME:2026-08-31T16:37:07.246Z
+#EXT-X-BYTERANGE:2108420@8435560
+#EXTINF:2.000,
+107.ts
+== seg https://clips.kick.com/clips/77/clip_01M1CB10R9RCNBYQBX1ABZY5GH/107.ts
+HTTP/2 206 
+content-type: application/octet-stream
+content-length: 101
+server: AmazonS3
+date: Tue, 08 Dec 2026 15:32:43 GMT
+last-modified: Mon, 31 Aug 2026 16:39:28 GMT
+etag: "b0bf4120dfced058617bd92b395c3b12"
+x-amz-server-side-encryption: aws:kms
+x-amz-version-id: I0SigZew8F7ArfQMYs4M_KhdtD96SqXy
+x-cache: Miss from cloudfront
+via: 1.1 3eea99685872ef220751c4da0f7139f6.cloudfront.net (CloudFront)
+x-amz-cf-pop: PHX52-P2
+alt-svc: h3=":443"; ma=86400
+x-amz-cf-id: loEwmsKkNc5SVMs9q8szkPBeZsHCuv41yZVcZui00iAa6h8dK-98ow==
+access-control-allow-origin: *
+access-control-expose-headers: *
+content-range: bytes 0-100/10543980
+
