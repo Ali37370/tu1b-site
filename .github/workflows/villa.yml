@@ -1,0 +1,24 @@
+name: villa-assets
+on:
+  push:
+    branches: [villa-assets]
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          mkdir -p out
+          while read n u; do
+            curl -sSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36" -H "Referer: https://kick.com/" -o "out/$n.webp" "$u" || echo "fail $n"
+            file "out/$n.webp" | tee -a out/log.txt
+            ffmpeg -v error -y -i "out/$n.webp" -vf "scale='min(1200,iw)':-2" -q:v 3 "out/$n.jpg" && rm "out/$n.webp" || echo "conv fail $n" >> out/log.txt
+          done < urls.txt
+          ls -la out | tee -a out/log.txt
+      - name: Publish
+        run: |
+          cd out && git init -q -b villa-out && git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -qm assets && git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" villa-out
